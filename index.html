@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROBABILIDADES Y ESTADISTICAS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Conector de datos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="datos.js"></script>
+
+    <header class="main-header">
+        <div class="header-content">
+            <img src="logo.png" alt="Logo de Probabilidades y Estadísticas" id="logo">
+            <h1 id="title">Probabilidades y Estadisticas</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Entrada de Datos -->
+        <section class="card data-entry">
+            <h2>Ingreso de Datos</h2>
+            <p class="instruction">Ingrese los números separados por comas o genere datos aleatorios.</p>
+            <form id="Formulario">
+                <textarea rows="5" id="numerosInput" placeholder="Ej: 10, 20, 30, 40..."></textarea>
+                <div class="button-group">
+                    <button class="btn btn-primary" type="button" onclick="calculos(), calculos_Tabla()">Calcular</button>
+                    <button class="btn btn-secondary" type="button" onclick="numerosAleatorios()">Generar Números</button>
+                    <button class="btn btn-outline" type="button" onclick="limpiarResultados()" id="limpiar">Limpiar</button>
+                </div>
+            </form>
+            <div class="contenidoEmergente" id="contenidoEmergente"></div>
+        </section>
+
+        <!-- Resultados Estadísticos -->
+        <section id="resultadoContainer" class="card results-grid">
+            <h3>Resultados Estadísticos</h3>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">Media</span>
+                    <div id="resultadosMedia" class="stat-value"></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Mediana</span>
+                    <div id="resultadosMediana" class="stat-value"></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Moda</span>
+                    <div id="resultadosModa" class="stat-value"></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Rango</span>
+                    <div id="resultadosRango" class="stat-value"></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Mínimo</span>
+                    <div id="numeroMinimo" class="stat-value"></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Máximo</span>
+                    <div id="numeroMaximo" class="stat-value"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabla de Frecuencias -->
+        <section class="card table-section">
+            <h3>Tabla de Frecuencias</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CLASES</th>
+                            <th>F. ABSOLUTA (f)</th>
+                            <th>F. RELATIVA (fr)</th>
+                            <th>F. ABS. ACUM. (F)</th>
+                            <th>F. REL. ACUM. (Fr)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="resultadosTabla">
+                        <tr>
+                            <td id="clasesResultados"></td>
+                            <td id="frecuenciaAbsoluta"></td>
+                            <td id="frecuenciaRelativa"></td>
+                            <td id="frecuenciaAcumulada"></td>
+                            <td id="frecuenciaRelativaAcumulada"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- GRAFICAS -->
+        <section class="charts-grid">
+            <div class="card chart-container">
+                <h4>Histograma de Frecuencias</h4>
+                <canvas id="graficaFrecuencias1"></canvas>
+            </div>
+            <div class="card chart-container">
+                <h4>Polígono de Frecuencias</h4>
+                <canvas id="graficaFrecuencias2"></canvas>
+            </div>
+            <div class="card chart-container">
+                <h4>Ojiva de Frecuencias</h4>
+                <canvas id="graficaOjiva"></canvas>
+            </div>
+            <div class="card chart-container">
+                <h4>Diagrama de Pareto</h4>
+                <canvas id="graficaPareto"></canvas>
+            </div>
+        </section>
+
+        <!-- Operaciones Conjuntas -->
+        <section class="card conjuntas-section">
+            <h3>Conjuntos</h3>
+            <div class="input-inline">
+                <input type="text" id="conjuntoA" placeholder="Conjunto A (1,2,3)">
+                <input type="text" id="conjuntoB" placeholder="Conjunto B (3,4,5)">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" type="button" onclick="operacionesConjuntas()">Calcular</button>
+                <button class="btn btn-secondary" type="button" onclick="numerosAleatoriosConjuntas()">Aleatorios</button>
+            </div>
+            <div id="resultadoConjuntas" class="resultado-box"></div>
+        </section>
+
+        <!-- Probabilidad -->
+        <section class="card probabilidad-section">
+            <h3>Probabilidad de Evento</h3>
+            <div class="prob-inputs">
+                <input type="text" id="espacioMuestral" placeholder="Espacio Muestral (1,2,3,4,5,6)">
+                <div class="input-row">
+                    <input type="text" id="eventoK" oninput="this.value = this.value.replace(/[^0-9.]/g, '')" placeholder="K">
+                    <select id="evento">
+                        <option value="select">Operación</option>
+                        <option value="evento1">X < K</option>
+                        <option value="evento2">X > K</option>
+                        <option value="evento3">X = K</option>
+                        <option value="evento4">X >= K</option>
+                        <option value="evento5">X <= K</option>
+                    </select>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" type="button" onclick="calcularProbabilidades()">Calcular Probabilidad</button>
+                <button class="btn btn-secondary" type="button" onclick="numerosAleatoriosProbabilidad()">Generar Evento</button>
+            </div>
+            <div id="resultadoProbabilidad" class="resultado-box"></div>
+        </section>
+
+        <!-- Regla Multiplicativa -->
+        <section class="card arbol-section">
+            <h3>Regla Multiplicativa y Diagramas de Árbol</h3>
+            <div class="tree-inputs">
+                <div class="input-group-row">
+                    <input type="text" id="nombrePaso1" placeholder="Nombre Paso 1">
+                    <input type="text" id="opcionesPaso1" placeholder="Opciones (A, B)">
+                </div>
+                <div class="input-group-row">
+                    <input type="text" id="nombrePaso2" placeholder="Nombre Paso 2">
+                    <input type="text" id="opcionesPaso2" placeholder="Opciones (C, D)">
+                </div>
+                <div class="input-group-row">
+                    <input type="text" id="nombrePaso3" placeholder="Nombre Paso 3 (Op)">
+                    <input type="text" id="opcionesPaso3" placeholder="Opciones (E, F)">
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="calcularReglaMultiplicativa()">Generar Árbol</button>
+                <button class="btn btn-secondary" onclick="generarDatosAleatoriosReglaMultiplicativa()">Datos Aleatorios</button>
+            </div>
+            <div id="resultadoArbol" class="tree-output" style="white-space: pre; font-family: monospace;"></div>
+        </section>
+
+        <!-- Permutaciones -->
+        <section class="card permutaciones-section">
+            <h3>Permutaciones y Combinaciones</h3>
+            <div class="input-inline">
+                <div class="input-with-label">
+                    <label>n (Total)</label>
+                    <input type="text" id="elementoN" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                <div class="input-with-label">
+                    <label>r (Elegir)</label>
+                    <input type="text" id="elementoR" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" type="button" onclick="calcularPermutacionesYCombinaciones()">Calcular</button>
+                <button class="btn btn-secondary" type="button" onclick="generarNumeroPerCom()">Aleatorios</button>
+            </div>
+            <div id="resultado35" class="resultado-box"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <img src="si_se_pudo.jpg" class="pieDePagina" ></imagen>
+    </footer>
+
+</body>
+</html>
